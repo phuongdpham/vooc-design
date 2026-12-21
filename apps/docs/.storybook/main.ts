@@ -10,6 +10,10 @@ const config: StorybookConfig = {
   },
   viteFinal: async (viteConfig) => {
     viteConfig.plugins = [...(viteConfig.plugins ?? []), tailwindcss()];
+    viteConfig.optimizeDeps = {
+      ...viteConfig.optimizeDeps,
+      exclude: [...(viteConfig.optimizeDeps?.exclude ?? []), '@vooc/ui', '@vooc/icons'],
+    };
     return viteConfig;
   },
 };
