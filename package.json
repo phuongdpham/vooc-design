@@ -14,7 +14,7 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @phuongdpham/vooc-tokens test && pnpm --filter @phuongdpham/vooc-icons test && pnpm --filter @phuongdpham/vooc-ui test",
     "storybook": "pnpm --filter @phuongdpham/vooc-docs dev",
-    "publish:packages": "pnpm --filter ./packages/* publish --no-git-checks"
+    "publish:packages": "pnpm -r --filter './packages/*' publish --no-git-checks"
   },
   "devDependencies": {
     "@types/node": "^26.6.0",
