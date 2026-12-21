@@ -12,7 +12,7 @@ importers:
   .:
     devDependencies:
       '@types/node':
-        specifier: ^26.6.0
+        specifier: ^26.6.12
         version: 26.6.12
       axe-core:
         specifier: ^4.14.1

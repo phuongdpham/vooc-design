@@ -63,6 +63,8 @@ export function App() {
 
 ## Local Development & Releasing
 
+Requires **Node.js 26 LTS** (`.nvmrc`) and `pnpm`.
+
 ```bash
 pnpm install
 pnpm build
