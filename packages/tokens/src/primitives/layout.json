@@ -1,0 +1,65 @@
+{
+  "$description": "Vooc spatial, radius, control sizing, motion, and layering tokens.",
+  "space": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "0_5": { "$value": "2px" },
+    "1": { "$value": "4px" },
+    "1_5": { "$value": "6px" },
+    "2": { "$value": "8px" },
+    "2_5": { "$value": "10px" },
+    "3": { "$value": "12px" },
+    "4": { "$value": "16px" },
+    "5": { "$value": "20px" },
+    "6": { "$value": "24px" },
+    "8": { "$value": "32px" },
+    "10": { "$value": "40px" },
+    "12": { "$value": "48px" },
+    "16": { "$value": "64px" },
+    "20": { "$value": "80px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "xs": { "$value": "4px" },
+    "sm": { "$value": "6px" },
+    "md": { "$value": "8px" },
+    "lg": { "$value": "12px" },
+    "xl": { "$value": "16px" },
+    "full": { "$value": "9999px" }
+  },
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "sm": { "$value": "34px", "$description": "Compact control height with Vietnamese diacritic margin." },
+      "md": { "$value": "40px", "$description": "Default control height." },
+      "lg": { "$value": "46px", "$description": "Touch-friendly prominent control height." }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": { "$value": "80ms" },
+      "fast": { "$value": "140ms" },
+      "base": { "$value": "200ms" },
+      "slow": { "$value": "300ms" }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": { "$value": "cubic-bezier(0.2, 0, 0, 1)" },
+      "enter": { "$value": "cubic-bezier(0, 0, 0.2, 1)" },
+      "exit": { "$value": "cubic-bezier(0.4, 0, 1, 1)" }
+    }
+  },
+  "z": {
+    "$type": "number",
+    "base": { "$value": 0 },
+    "sticky": { "$value": 20 },
+    "dropdown": { "$value": 40 },
+    "overlay": { "$value": 50 },
+    "modal": { "$value": 60 },
+    "popover": { "$value": 70 },
+    "toast": { "$value": 80 },
+    "tooltip": { "$value": 90 }
+  }
+}

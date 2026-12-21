@@ -1,0 +1,30 @@
+{
+  "model": "gemini-nano-banana-3",
+  "styleGuide": "Vooc Quiet Precision — minimal geometric surfaces, 1px architectural hairlines, neutral slate (#FAFAFC light / #111318 dark), cobalt-indigo accent (#4338CA light / #60A5FA dark), zero text clutter, clean alpha transparency where appropriate.",
+  "assets": [
+    {
+      "id": "vooc-hero-light",
+      "output": "assets/brand/vooc-hero-light.png",
+      "aspect": "16:9",
+      "prompt": "Minimalist light-mode brand presentation board on soft off-white (#FAFAFC) with crisp geometric V emblem in deep slate and cobalt-indigo (#4338CA), fine architectural grid hairlines, subtle abstract card planes, ultra-clean vector precision, generous whitespace."
+    },
+    {
+      "id": "vooc-hero-dark",
+      "output": "assets/brand/vooc-hero-dark.png",
+      "aspect": "16:9",
+      "prompt": "Paired minimalist dark-mode brand presentation board on deep slate charcoal (#111318) with crisp geometric V emblem in off-white and luminous cobalt-indigo (#60A5FA), subtle architectural hairline grid, soft ambient glow, zero clutter."
+    },
+    {
+      "id": "illustration-empty-data",
+      "output": "assets/illustrations/nb3-empty-data.png",
+      "aspect": "4:3",
+      "prompt": "Minimalist isometric geometric spot illustration of an empty translucent document tray with a subtle indigo plus badge, flat modern editorial line art, transparent background."
+    },
+    {
+      "id": "illustration-error-404",
+      "output": "assets/illustrations/nb3-error-404.png",
+      "aspect": "4:3",
+      "prompt": "Minimalist geometric spot illustration of a disconnected architectural grid tile with a soft cobalt-indigo compass ring, clean vector style, transparent background."
+    }
+  ]
+}

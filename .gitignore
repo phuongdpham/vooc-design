@@ -1,0 +1,10 @@
+node_modules/
+dist/
+packages/icons/generated/
+storybook-static/
+coverage/
+.turbo/
+.vite/
+*.tsbuildinfo
+.DS_Store
+*.log

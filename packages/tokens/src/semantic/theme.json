@@ -1,0 +1,204 @@
+{
+  "$description": "Vooc semantic tokens mapping intent to light and dark modes via W3C DTCG extensions.",
+  "surface": {
+    "$type": "color",
+    "canvas": {
+      "$value": "{color.neutral.50}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.50}", "dark": "{color.neutral.950}" } } }
+    },
+    "raised": {
+      "$value": "{color.white}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.white}", "dark": "{color.neutral.900}" } } }
+    },
+    "sunken": {
+      "$value": "{color.neutral.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.100}", "dark": "{color.neutral.850}" } } }
+    },
+    "overlay": {
+      "$value": "{color.white}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.white}", "dark": "{color.neutral.850}" } } }
+    },
+    "interactive": {
+      "$value": "{color.neutral.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.100}", "dark": "{color.neutral.800}" } } }
+    },
+    "interactiveHover": {
+      "$value": "{color.neutral.200}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.200}", "dark": "{color.neutral.700}" } } }
+    }
+  },
+  "text": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.neutral.950}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.950}", "dark": "{color.neutral.50}" } } }
+    },
+    "secondary": {
+      "$value": "{color.neutral.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.700}", "dark": "{color.neutral.300}" } } }
+    },
+    "muted": {
+      "$value": "{color.neutral.600}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.600}", "dark": "{color.neutral.400}" } } }
+    },
+    "inverse": {
+      "$value": "{color.white}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.white}", "dark": "{color.neutral.950}" } } }
+    },
+    "accent": {
+      "$value": "{color.accent.600}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.600}", "dark": "{color.accent.300}" } } }
+    },
+    "success": {
+      "$value": "{color.success.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.success.700}", "dark": "{color.success.300}" } } }
+    },
+    "warning": {
+      "$value": "{color.warning.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.warning.700}", "dark": "{color.warning.300}" } } }
+    },
+    "danger": {
+      "$value": "{color.danger.600}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.600}", "dark": "{color.danger.300}" } } }
+    }
+  },
+  "border": {
+    "$type": "color",
+    "subtle": {
+      "$value": "{color.neutral.200}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.200}", "dark": "{color.neutral.800}" } } }
+    },
+    "default": {
+      "$value": "{color.neutral.300}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.300}", "dark": "{color.neutral.700}" } } }
+    },
+    "strong": {
+      "$value": "{color.neutral.500}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.neutral.500}", "dark": "{color.neutral.500}" } } }
+    },
+    "accent": {
+      "$value": "{color.accent.500}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.500}", "dark": "{color.accent.400}" } } }
+    },
+    "danger": {
+      "$value": "{color.danger.500}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.500}", "dark": "{color.danger.400}" } } }
+    }
+  },
+  "action": {
+    "$type": "color",
+    "primaryBg": {
+      "$value": "{color.accent.600}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.600}", "dark": "{color.accent.500}" } } }
+    },
+    "primaryBgHover": {
+      "$value": "{color.accent.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.700}", "dark": "{color.accent.600}" } } }
+    },
+    "primaryFg": {
+      "$value": "{color.white}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.white}", "dark": "{color.white}" } } }
+    },
+    "primarySoftBg": {
+      "$value": "{color.accent.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.100}", "dark": "{color.accent.950}" } } }
+    },
+    "primarySoftFg": {
+      "$value": "{color.accent.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.700}", "dark": "{color.accent.200}" } } }
+    },
+    "dangerBg": {
+      "$value": "{color.danger.600}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.600}", "dark": "{color.danger.500}" } } }
+    },
+    "dangerBgHover": {
+      "$value": "{color.danger.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.700}", "dark": "{color.danger.600}" } } }
+    },
+    "dangerFg": {
+      "$value": "{color.white}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.white}", "dark": "{color.white}" } } }
+    },
+    "dangerSoftBg": {
+      "$value": "{color.danger.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.100}", "dark": "{color.danger.950}" } } }
+    },
+    "dangerSoftFg": {
+      "$value": "{color.danger.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.700}", "dark": "{color.danger.200}" } } }
+    }
+  },
+  "status": {
+    "$type": "color",
+    "successBg": {
+      "$value": "{color.success.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.success.100}", "dark": "{color.success.950}" } } }
+    },
+    "successFg": {
+      "$value": "{color.success.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.success.700}", "dark": "{color.success.200}" } } }
+    },
+    "successBorder": {
+      "$value": "{color.success.300}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.success.300}", "dark": "{color.success.800}" } } }
+    },
+    "warningBg": {
+      "$value": "{color.warning.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.warning.100}", "dark": "{color.warning.950}" } } }
+    },
+    "warningFg": {
+      "$value": "{color.warning.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.warning.700}", "dark": "{color.warning.200}" } } }
+    },
+    "warningBorder": {
+      "$value": "{color.warning.300}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.warning.300}", "dark": "{color.warning.800}" } } }
+    },
+    "dangerBg": {
+      "$value": "{color.danger.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.100}", "dark": "{color.danger.950}" } } }
+    },
+    "dangerFg": {
+      "$value": "{color.danger.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.700}", "dark": "{color.danger.200}" } } }
+    },
+    "dangerBorder": {
+      "$value": "{color.danger.300}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.danger.300}", "dark": "{color.danger.800}" } } }
+    },
+    "infoBg": {
+      "$value": "{color.accent.100}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.100}", "dark": "{color.accent.950}" } } }
+    },
+    "infoFg": {
+      "$value": "{color.accent.700}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.700}", "dark": "{color.accent.200}" } } }
+    },
+    "infoBorder": {
+      "$value": "{color.accent.300}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.300}", "dark": "{color.accent.800}" } } }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "ring": {
+      "$value": "{color.accent.600}",
+      "$extensions": { "vooc": { "modes": { "light": "{color.accent.600}", "dark": "{color.accent.400}" } } }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": "0 1px 2px 0 oklch(0.14 0.01 255 / 0.06)",
+      "$extensions": { "vooc": { "modes": { "light": "0 1px 2px 0 oklch(0.14 0.01 255 / 0.06)", "dark": "0 1px 2px 0 oklch(0 0 0 / 0.45)" } } }
+    },
+    "md": {
+      "$value": "0 4px 12px -2px oklch(0.14 0.01 255 / 0.08), 0 2px 4px -2px oklch(0.14 0.01 255 / 0.05)",
+      "$extensions": { "vooc": { "modes": { "light": "0 4px 12px -2px oklch(0.14 0.01 255 / 0.08), 0 2px 4px -2px oklch(0.14 0.01 255 / 0.05)", "dark": "0 6px 16px -2px oklch(0 0 0 / 0.55), 0 2px 4px -2px oklch(0 0 0 / 0.35)" } } }
+    },
+    "lg": {
+      "$value": "0 16px 36px -6px oklch(0.14 0.01 255 / 0.12), 0 4px 10px -4px oklch(0.14 0.01 255 / 0.06)",
+      "$extensions": { "vooc": { "modes": { "light": "0 16px 36px -6px oklch(0.14 0.01 255 / 0.12), 0 4px 10px -4px oklch(0.14 0.01 255 / 0.06)", "dark": "0 20px 44px -8px oklch(0 0 0 / 0.7), 0 4px 12px -4px oklch(0 0 0 / 0.45)" } } }
+    }
+  }
+}

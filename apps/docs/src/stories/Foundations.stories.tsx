@@ -1,0 +1,132 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { iconRegistry, type VoocIconName } from '@vooc/icons';
+import {
+  Badge,
+  Card,
+  Code,
+  Grid,
+  Heading,
+  HStack,
+  Kbd,
+  LanguageSwitcher,
+  Surface,
+  Text,
+  TextInput,
+  ThemeSwitcher,
+  useLocale,
+  VStack,
+} from '@vooc/ui';
+import { useState } from 'react';
+
+const meta: Meta = {
+  title: 'Foundations/Overview',
+};
+
+export default meta;
+
+const semanticSwatches = [
+  { name: 'surface.canvas', cls: 'bg-surface-canvas border-border-default' },
+  { name: 'surface.raised', cls: 'bg-surface-raised border-border-default' },
+  { name: 'surface.sunken', cls: 'bg-surface-sunken border-border-default' },
+  { name: 'action.primaryBg', cls: 'bg-action-primary-bg border-transparent' },
+  { name: 'action.dangerBg', cls: 'bg-action-danger-bg border-transparent' },
+  { name: 'status.successBg', cls: 'bg-status-success-bg border-status-success-border' },
+  { name: 'status.warningBg', cls: 'bg-status-warning-bg border-status-warning-border' },
+  { name: 'status.infoBg', cls: 'bg-status-info-bg border-status-info-border' },
+];
+
+export const ColorsAndTypography: StoryObj = {
+  render: () => {
+    const { locale } = useLocale();
+    const isVi = locale === 'vi';
+    return (
+      <VStack gap="6" className="mx-auto max-w-5xl">
+        <HStack justify="between" wrap>
+          <VStack gap="1">
+            <Heading level={1}>
+              {isVi ? 'Hệ thống thiết kế Vooc' : 'Vooc Design System'}
+            </Heading>
+            <Text tone="secondary">
+              {isVi
+                ? 'Hiện đại, tinh gọn, tương phản WCAG 2.2 AA và tối ưu dấu tiếng Việt.'
+                : 'Modern, concise, WCAG 2.2 AA verified, and tuned for English & Vietnamese.'}
+            </Text>
+          </VStack>
+          <HStack gap="2">
+            <ThemeSwitcher />
+            <LanguageSwitcher />
+          </HStack>
+        </HStack>
+
+        <Card
+          title={isVi ? 'Bảng màu ngữ nghĩa OKLCH' : 'Semantic OKLCH Tokens'}
+          description={
+            isVi
+              ? 'Tự động thích ứng Sáng/Tối qua CSS light-dark().'
+              : 'Adapts automatically to Light/Dark via native CSS light-dark().'
+          }
+        >
+          <Grid cols={4} gap="3">
+            {semanticSwatches.map((s) => (
+              <VStack key={s.name} gap="2">
+                <div className={`h-14 w-full rounded-lg border ${s.cls}`} />
+                <Code className="w-fit text-xs">{s.name}</Code>
+              </VStack>
+            ))}
+          </Grid>
+        </Card>
+
+        <Card
+          title={isVi ? 'Kiểu chữ & Kiểm thử dấu tiếng Việt' : 'Typography & Vietnamese Diacritic Stress Test'}
+          description="Be Vietnam Pro (Headings · 1.3) + Inter (Body · 1.6) + JetBrains Mono"
+        >
+          <VStack gap="4">
+            <Heading level={1}>ĐĂNG KÝ NGAY — Quản lý cấu hình bảo mật</Heading>
+            <Heading level={2}>Cập nhật dữ liệu hệ thống đa ngôn ngữ (Ấ, Ế, Ố, Ữ, Ậ)</Heading>
+            <Heading level={3}>Thiết kế tinh gọn, rõ ràng trên cả giao diện Sáng và Tối</Heading>
+            <Text>
+              Tiếng Việt có nhiều dấu thanh và dấu phụ chồng lên nhau như <strong>tiếng, ngưỡng, khuỷu, ấp ủ, đặc biệt</strong>.
+              Chiều cao dòng 1.6 và đệm dọc rộng rãi giúp văn bản luôn sắc nét, không bị cắt dấu ở nút bấm, thẻ hay ô nhập liệu.
+            </Text>
+            <HStack gap="2" wrap>
+              <Badge tone="info">Be Vietnam Pro</Badge>
+              <Badge tone="neutral">Inter Variable</Badge>
+              <Code>line-height: 1.6</Code>
+              <Kbd>⌘K</Kbd>
+            </HStack>
+          </VStack>
+        </Card>
+      </VStack>
+    );
+  },
+};
+
+export const IconGallery: StoryObj = {
+  render: () => {
+    const [q, setQ] = useState('');
+    const names = (Object.keys(iconRegistry) as VoocIconName[]).filter((n) =>
+      n.includes(q.toLowerCase().trim())
+    );
+    return (
+      <VStack gap="4" className="mx-auto max-w-5xl">
+        <HStack justify="between" wrap>
+          <Heading level={2}>Vooc Icons ({names.length})</Heading>
+          <div className="w-64">
+            <TextInput value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter icons..." />
+          </div>
+        </HStack>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-6">
+          {names.map((name) => {
+            const Icon = iconRegistry[name];
+            return (
+              <Surface key={name} level="raised" padding="3" className="flex flex-col items-center gap-2 text-center">
+                <Icon size={20} className="text-text-primary" />
+                <span className="truncate text-xs text-text-muted">{name}</span>
+              </Surface>
+            );
+          })}
+        </div>
+      </VStack>
+    );
+  },
+};

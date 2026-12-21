@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@vooc/tokens/tailwind";
+
+/* Base typography & Vietnamese diacritic-safe document defaults */
+@layer base {
+  html {
+    font-family: var(--vooc-font-family-sans);
+    background-color: var(--vooc-surface-canvas);
+    color: var(--vooc-text-primary);
+    line-height: var(--vooc-font-line-height-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--vooc-font-family-heading);
+    line-height: var(--vooc-font-line-height-heading);
+    letter-spacing: var(--vooc-font-tracking-tight);
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--vooc-font-family-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* WCAG 2.2 SC 2.4.11 consistent focus indicator */
+  :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--vooc-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Reusable semantic utility classes */
+.vooc-control-focus {
+  transition: border-color var(--vooc-motion-duration-fast) var(--vooc-motion-easing-standard),
+    background-color var(--vooc-motion-duration-fast) var(--vooc-motion-easing-standard),
+    box-shadow var(--vooc-motion-duration-fast) var(--vooc-motion-easing-standard),
+    color var(--vooc-motion-duration-fast) var(--vooc-motion-easing-standard);
+}
+
+.vooc-tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@vooc/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./css": "./dist/tokens.css",
+    "./tailwind": "./dist/tailwind.css",
+    "./figma": "./dist/figma-tokens.json",
+    "./dtcg": "./src/index.json"
+  },
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/check-contrast.mjs"
+  },
+  "dependencies": {
+    "culori": "^4.0.2"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.8.1",
+    "typescript": "^5.9.0"
+  }
+}
