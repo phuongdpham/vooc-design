@@ -48,8 +48,13 @@ export { Heading, Text, Code, Kbd, Link } from './components/typography/Typograp
 export type { HeadingProps, TextProps, LinkProps } from './components/typography/Typography.js';
 
 // Actions
-export { Button, IconButton, ButtonGroup, ToggleButton } from './components/actions/Button.js';
-export type { ButtonProps, IconButtonProps, ToggleButtonProps } from './components/actions/Button.js';
+export { Button, IconButton, ButtonGroup, ToggleButton, SplitButton } from './components/actions/Button.js';
+export type {
+  ButtonProps,
+  IconButtonProps,
+  ToggleButtonProps,
+  SplitButtonProps,
+} from './components/actions/Button.js';
 
 // Forms
 export { Field } from './components/forms/Field.js';
@@ -64,17 +69,19 @@ export type { SelectProps, SelectOption } from './components/forms/Select.js';
 export { Combobox } from './components/forms/Combobox.js';
 export type { ComboboxProps, ComboboxOption } from './components/forms/Combobox.js';
 
-export { Checkbox, RadioGroup, Switch, Slider } from './components/forms/SelectionControls.js';
+export { Checkbox, CheckboxGroup, RadioGroup, Switch, Slider } from './components/forms/SelectionControls.js';
 export type {
   CheckboxProps,
+  CheckboxGroupProps,
+  CheckboxGroupOption,
   RadioGroupProps,
   RadioOption,
   SwitchProps,
   SliderProps,
 } from './components/forms/SelectionControls.js';
 
-export { DatePicker } from './components/forms/DatePicker.js';
-export type { DatePickerProps } from './components/forms/DatePicker.js';
+export { DatePicker, DateRangePicker } from './components/forms/DatePicker.js';
+export type { DatePickerProps, DateRangePickerProps, DateRange } from './components/forms/DatePicker.js';
 
 export { FileUpload } from './components/forms/FileUpload.js';
 export type { FileUploadProps } from './components/forms/FileUpload.js';
@@ -85,6 +92,7 @@ export {
   Badge,
   Tag,
   Progress,
+  CircularProgress,
   Spinner,
   Skeleton,
   EmptyState,
@@ -97,18 +105,32 @@ export type {
   BadgeProps,
   TagProps,
   ProgressProps,
+  CircularProgressProps,
   EmptyStateProps,
   ToastItem,
 } from './components/feedback/Feedback.js';
 
+export { Illustration } from './components/feedback/Illustration.js';
+export type { IllustrationProps, IllustrationName } from './components/feedback/Illustration.js';
+
 // Overlays
-export { Dialog, Drawer, Popover, Tooltip, DropdownMenu } from './components/overlays/Overlays.js';
+export {
+  Dialog,
+  Drawer,
+  Popover,
+  Tooltip,
+  DropdownMenu,
+  ContextMenu,
+  HoverCard,
+} from './components/overlays/Overlays.js';
 export type {
   DialogProps,
   DrawerProps,
   PopoverProps,
   TooltipProps,
   DropdownMenuProps,
+  ContextMenuProps,
+  HoverCardProps,
   MenuItem,
 } from './components/overlays/Overlays.js';
 
@@ -143,6 +165,7 @@ export {
   AvatarGroup,
   DescriptionList,
   StatCard,
+  List,
 } from './components/data/DataDisplay.js';
 export type {
   CardProps,
@@ -152,4 +175,5 @@ export type {
   AvatarProps,
   DescriptionItem,
   StatCardProps,
+  ListItem,
 } from './components/data/DataDisplay.js';

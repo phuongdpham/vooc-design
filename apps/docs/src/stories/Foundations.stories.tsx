@@ -14,9 +14,12 @@ import {
   TextInput,
   ThemeSwitcher,
   useLocale,
+  useTheme,
   VStack,
 } from '@vooc/ui';
 import { useState } from 'react';
+import voocHeroDark from '../../../../assets/brand/vooc-hero-dark.jpg';
+import voocHeroLight from '../../../../assets/brand/vooc-hero-light.jpg';
 
 const meta: Meta = {
   title: 'Foundations/Overview',
@@ -38,25 +41,35 @@ const semanticSwatches = [
 export const ColorsAndTypography: StoryObj = {
   render: () => {
     const { locale } = useLocale();
+    const { resolvedTheme } = useTheme();
     const isVi = locale === 'vi';
     return (
       <VStack gap="6" className="mx-auto max-w-5xl">
-        <HStack justify="between" wrap>
-          <VStack gap="1">
-            <Heading level={1}>
-              {isVi ? 'Hệ thống thiết kế Vooc' : 'Vooc Design System'}
-            </Heading>
-            <Text tone="secondary">
-              {isVi
-                ? 'Hiện đại, tinh gọn, tương phản WCAG 2.2 AA và tối ưu dấu tiếng Việt.'
-                : 'Modern, concise, WCAG 2.2 AA verified, and tuned for English & Vietnamese.'}
-            </Text>
-          </VStack>
-          <HStack gap="2">
-            <ThemeSwitcher />
-            <LanguageSwitcher />
-          </HStack>
-        </HStack>
+        {/* Nano Banana 3 theme-reactive Voọc Chà Vá Chân Nâu hero banner */}
+        <div className="relative overflow-hidden rounded-2xl border border-border-subtle bg-surface-raised shadow-sm">
+          <img
+            src={resolvedTheme === 'dark' ? voocHeroDark : voocHeroLight}
+            alt="Vooc Chà Vá Chân Nâu editorial artwork"
+            className="h-64 w-full object-cover object-right sm:h-72"
+          />
+          <div className="absolute inset-0 flex flex-col justify-between p-6 sm:max-w-lg sm:p-8">
+            <HStack gap="2">
+              <ThemeSwitcher />
+              <LanguageSwitcher />
+              <Badge tone="info">Nano Banana 3</Badge>
+            </HStack>
+            <VStack gap="2">
+              <Heading level={1}>
+                {isVi ? 'Hệ thống thiết kế Vooc' : 'Vooc Design System'}
+              </Heading>
+              <Text size="sm" tone="secondary">
+                {isVi
+                  ? 'Cảm hứng từ Voọc chà vá chân nâu Sơn Trà — hiện đại, tinh gọn, đạt chuẩn WCAG 2.2 AA và tối ưu dấu tiếng Việt.'
+                  : 'Inspired by Vietnam’s Red-shanked douc langur — modern, concise, WCAG 2.2 AA verified, and built for EN & VI.'}
+              </Text>
+            </VStack>
+          </div>
+        </div>
 
         <Card
           title={isVi ? 'Bảng màu Voọc Chà Vá Chân Nâu (OKLCH)' : 'Voọc Chà Vá Chân Nâu OKLCH Tokens'}

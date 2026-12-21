@@ -349,3 +349,57 @@ export function StatCard({ label, value, delta, tone = 'neutral', className }: S
     </div>
   );
 }
+
+export interface ListItem {
+  id: string;
+  title: ReactNode;
+  subtitle?: ReactNode;
+  leading?: ReactNode;
+  trailing?: ReactNode;
+  onClick?: () => void;
+}
+
+export function List({ items, className }: { items: ListItem[]; className?: string }) {
+  return (
+    <ul
+      className={cn(
+        'divide-y divide-border-subtle rounded-xl border border-border-subtle bg-surface-raised',
+        className
+      )}
+    >
+      {items.map((item) => {
+        const inner = (
+          <>
+            {item.leading ? <span className="shrink-0">{item.leading}</span> : null}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-medium leading-[1.4] text-text-primary">
+                {item.title}
+              </span>
+              {item.subtitle ? (
+                <span className="block truncate text-xs leading-[1.45] text-text-muted">
+                  {item.subtitle}
+                </span>
+              ) : null}
+            </span>
+            {item.trailing ? <span className="shrink-0">{item.trailing}</span> : null}
+          </>
+        );
+        return (
+          <li key={item.id}>
+            {item.onClick ? (
+              <button
+                type="button"
+                onClick={item.onClick}
+                className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-sunken/70"
+              >
+                {inner}
+              </button>
+            ) : (
+              <div className="flex items-center gap-3 px-4 py-3">{inner}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

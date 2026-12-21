@@ -7,12 +7,18 @@ import {
   Badge,
   Button,
   Checkbox,
+  CheckboxGroup,
+  CircularProgress,
   Combobox,
   DataTable,
   DatePicker,
+  DateRangePicker,
   Dialog,
   Field,
+  Illustration,
   LanguageSwitcher,
+  List,
+  SplitButton,
   Switch,
   Tabs,
   TextInput,
@@ -178,6 +184,54 @@ describe('@vooc/ui components', () => {
         </main>
       </VoocProvider>
     );
+
+    const results = await axe.run(container);
+    expect(results.violations).toEqual([]);
+  });
+
+  it('supports CheckboxGroup, SplitButton, CircularProgress, List, DateRangePicker, and Illustration with 0 axe violations', async () => {
+    const user = userEvent.setup();
+    const onGroupChange = vi.fn();
+    const onPrimary = vi.fn();
+    const onMenu = vi.fn();
+    const onRange = vi.fn();
+
+    const { container } = render(
+      <VoocProvider defaultLocale="vi">
+        <main>
+          <CheckboxGroup
+            value={['a']}
+            onValueChange={onGroupChange}
+            options={[
+              { value: 'a', label: 'Thông báo email' },
+              { value: 'b', label: 'Thông báo hệ thống' },
+            ]}
+          />
+          <SplitButton
+            label="Xuất bản"
+            menuAriaLabel="Tùy chọn xuất bản"
+            onPrimaryClick={onPrimary}
+            onMenuClick={onMenu}
+          />
+          <CircularProgress value={80} label="Tiến độ hoàn thành" />
+          <DateRangePicker value={{ start: null, end: null }} onChange={onRange} />
+          <List
+            items={[
+              { id: '1', title: 'Sơn Trà', subtitle: 'Đà Nẵng' },
+            ]}
+          />
+          <Illustration name="error-404" />
+        </main>
+      </VoocProvider>
+    );
+
+    await user.click(screen.getByText('Thông báo hệ thống'));
+    expect(onGroupChange).toHaveBeenCalledWith(['a', 'b']);
+
+    await user.click(screen.getByRole('button', { name: 'Xuất bản' }));
+    await user.click(screen.getByRole('button', { name: 'Tùy chọn xuất bản' }));
+    expect(onPrimary).toHaveBeenCalledTimes(1);
+    expect(onMenu).toHaveBeenCalledTimes(1);
 
     const results = await axe.run(container);
     expect(results.violations).toEqual([]);

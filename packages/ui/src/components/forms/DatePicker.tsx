@@ -161,3 +161,39 @@ export function DatePicker({
     </div>
   );
 }
+
+export interface DateRange {
+  start: Date | null;
+  end: Date | null;
+}
+
+export interface DateRangePickerProps {
+  value: DateRange;
+  onChange: (range: DateRange) => void;
+  className?: string;
+}
+
+export function DateRangePicker({ value, onChange, className }: DateRangePickerProps) {
+  const { locale } = useLocale();
+  const isVi = locale === 'vi';
+  return (
+    <div className={cn('grid grid-cols-1 gap-2 sm:grid-cols-2', className)}>
+      <DatePicker
+        value={value.start}
+        placeholder={isVi ? 'Từ ngày' : 'Start date'}
+        onChange={(start) => {
+          const end = value.end && value.end < start ? start : value.end;
+          onChange({ start, end });
+        }}
+      />
+      <DatePicker
+        value={value.end}
+        placeholder={isVi ? 'Đến ngày' : 'End date'}
+        onChange={(end) => {
+          const start = value.start && end < value.start ? end : value.start;
+          onChange({ start, end });
+        }}
+      />
+    </div>
+  );
+}

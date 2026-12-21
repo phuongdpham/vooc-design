@@ -62,6 +62,58 @@ export function Checkbox({
   );
 }
 
+export interface CheckboxGroupOption {
+  value: string;
+  label: ReactNode;
+  description?: ReactNode;
+  disabled?: boolean;
+}
+
+export interface CheckboxGroupProps {
+  options: CheckboxGroupOption[];
+  value: string[];
+  onValueChange: (value: string[]) => void;
+  orientation?: 'vertical' | 'horizontal';
+  className?: string;
+}
+
+export function CheckboxGroup({
+  options,
+  value,
+  onValueChange,
+  orientation = 'vertical',
+  className,
+}: CheckboxGroupProps) {
+  const toggle = (optValue: string, checked: boolean) => {
+    const next = checked
+      ? Array.from(new Set([...value, optValue]))
+      : value.filter((v) => v !== optValue);
+    onValueChange(next);
+  };
+
+  return (
+    <div
+      role="group"
+      className={cn(
+        'flex gap-3',
+        orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap',
+        className
+      )}
+    >
+      {options.map((opt) => (
+        <Checkbox
+          key={opt.value}
+          checked={value.includes(opt.value)}
+          disabled={opt.disabled}
+          label={opt.label}
+          description={opt.description}
+          onCheckedChange={(checked) => toggle(opt.value, checked)}
+        />
+      ))}
+    </div>
+  );
+}
+
 export interface RadioOption {
   value: string;
   label: ReactNode;

@@ -184,6 +184,66 @@ export function Spinner({ size = 20, className }: { size?: number; className?: s
   );
 }
 
+export interface CircularProgressProps {
+  value: number;
+  max?: number;
+  size?: number;
+  strokeWidth?: number;
+  label?: string;
+  className?: string;
+}
+
+export function CircularProgress({
+  value,
+  max = 100,
+  size = 44,
+  strokeWidth = 4,
+  label,
+  className,
+}: CircularProgressProps) {
+  const pct = Math.min(100, Math.max(0, (value / max) * 100));
+  const r = (size - strokeWidth) / 2;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - pct / 100);
+
+  return (
+    <div
+      role="progressbar"
+      aria-valuenow={value}
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-label={label}
+      className={cn('relative inline-flex items-center justify-center', className)}
+      style={{ width: size, height: size }}
+    >
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--vooc-surface-sunken)"
+          strokeWidth={strokeWidth}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--vooc-action-primary-bg)"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeDasharray={circ}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <span className="vooc-tabular absolute text-[11px] font-semibold text-text-primary">
+        {Math.round(pct)}%
+      </span>
+    </div>
+  );
+}
+
 export function Skeleton({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div

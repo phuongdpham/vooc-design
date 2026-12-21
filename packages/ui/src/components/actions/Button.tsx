@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
-import { LoaderCircleIcon } from '@vooc/icons';
+import { ChevronDownIcon, LoaderCircleIcon } from '@vooc/icons';
 import { cn } from '../../lib/cn.js';
 
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -184,3 +184,46 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(fun
     />
   );
 });
+
+export interface SplitButtonProps {
+  label: ReactNode;
+  onPrimaryClick: () => void;
+  onMenuClick: () => void;
+  menuAriaLabel: string;
+  size?: ButtonSize;
+  variant?: ButtonVariant;
+  tone?: ButtonTone;
+  disabled?: boolean;
+  className?: string;
+}
+
+export function SplitButton({
+  label,
+  onPrimaryClick,
+  onMenuClick,
+  menuAriaLabel,
+  size = 'md',
+  variant = 'solid',
+  tone = 'accent',
+  disabled,
+  className,
+}: SplitButtonProps) {
+  return (
+    <ButtonGroup className={className}>
+      <Button size={size} variant={variant} tone={tone} disabled={disabled} onClick={onPrimaryClick}>
+        {label}
+      </Button>
+      <IconButton
+        size={size}
+        variant={variant}
+        tone={tone}
+        disabled={disabled}
+        aria-label={menuAriaLabel}
+        onClick={onMenuClick}
+        className={variant === 'solid' ? 'border-l border-white/20' : undefined}
+      >
+        <ChevronDownIcon size={15} />
+      </IconButton>
+    </ButtonGroup>
+  );
+}

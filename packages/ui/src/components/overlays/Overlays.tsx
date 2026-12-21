@@ -1,6 +1,8 @@
+import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { Popover as BasePopover } from '@base-ui/react/popover';
+import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card';
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import { XIcon } from '@vooc/icons';
 import type { ReactElement, ReactNode } from 'react';
@@ -235,5 +237,71 @@ export function DropdownMenu({ trigger, items, align = 'end' }: DropdownMenuProp
         </BaseMenu.Positioner>
       </BaseMenu.Portal>
     </BaseMenu.Root>
+  );
+}
+
+export interface ContextMenuProps {
+  children: ReactNode;
+  items: MenuItem[];
+}
+
+export function ContextMenu({ children, items }: ContextMenuProps) {
+  return (
+    <BaseContextMenu.Root>
+      <BaseContextMenu.Trigger className="outline-none">{children}</BaseContextMenu.Trigger>
+      <BaseContextMenu.Portal>
+        <BaseContextMenu.Positioner className="z-[70]">
+          <BaseContextMenu.Popup className="min-w-48 rounded-lg border border-border-subtle bg-surface-overlay p-1 shadow-lg outline-none">
+            {items.map((item) => (
+              <BaseContextMenu.Item
+                key={item.id}
+                disabled={item.disabled}
+                onClick={item.onSelect}
+                className={cn(
+                  'flex min-h-[36px] cursor-pointer items-center justify-between gap-3 rounded-sm px-2.5 py-1.5 text-sm leading-[1.4] outline-none select-none',
+                  'data-[highlighted]:bg-surface-interactive',
+                  'data-[disabled]:pointer-events-none data-[disabled]:opacity-45',
+                  item.tone === 'danger' ? 'text-text-danger' : 'text-text-primary'
+                )}
+              >
+                <span className="flex items-center gap-2">
+                  {item.icon ? <span className="text-current opacity-80">{item.icon}</span> : null}
+                  <span>{item.label}</span>
+                </span>
+                {item.shortcut ? (
+                  <span className="font-mono text-xs text-text-muted">{item.shortcut}</span>
+                ) : null}
+              </BaseContextMenu.Item>
+            ))}
+          </BaseContextMenu.Popup>
+        </BaseContextMenu.Positioner>
+      </BaseContextMenu.Portal>
+    </BaseContextMenu.Root>
+  );
+}
+
+export interface HoverCardProps {
+  trigger: ReactElement;
+  children: ReactNode;
+  className?: string;
+}
+
+export function HoverCard({ trigger, children, className }: HoverCardProps) {
+  return (
+    <BasePreviewCard.Root>
+      <BasePreviewCard.Trigger render={trigger} />
+      <BasePreviewCard.Portal>
+        <BasePreviewCard.Positioner sideOffset={8} className="z-[70]">
+          <BasePreviewCard.Popup
+            className={cn(
+              'w-72 rounded-lg border border-border-subtle bg-surface-overlay p-4 text-sm text-text-primary shadow-lg outline-none',
+              className
+            )}
+          >
+            {children}
+          </BasePreviewCard.Popup>
+        </BasePreviewCard.Positioner>
+      </BasePreviewCard.Portal>
+    </BasePreviewCard.Root>
   );
 }
