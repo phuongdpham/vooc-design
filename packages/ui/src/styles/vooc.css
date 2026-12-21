@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@import "@vooc/tokens/tailwind";
+@import "@phuongdpham/vooc-tokens/tailwind";
+@source "../../dist";
 
 /* Base typography & Vietnamese diacritic-safe document defaults */
 @layer base {

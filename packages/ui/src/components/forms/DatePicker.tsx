@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vooc/icons';
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@phuongdpham/vooc-icons';
 import { cn } from '../../lib/cn.js';
 import { localeToBcp47 } from '../../lib/i18n.js';
 import { useLocale } from '../../providers/LocaleProvider.js';

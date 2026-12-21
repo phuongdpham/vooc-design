@@ -12,7 +12,7 @@ const config: StorybookConfig = {
     viteConfig.plugins = [...(viteConfig.plugins ?? []), tailwindcss()];
     viteConfig.optimizeDeps = {
       ...viteConfig.optimizeDeps,
-      exclude: [...(viteConfig.optimizeDeps?.exclude ?? []), '@vooc/ui', '@vooc/icons'],
+      exclude: [...(viteConfig.optimizeDeps?.exclude ?? []), '@phuongdpham/vooc-ui', '@phuongdpham/vooc-icons'],
     };
     return viteConfig;
   },

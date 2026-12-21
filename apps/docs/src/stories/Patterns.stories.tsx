@@ -13,7 +13,7 @@ import {
   Trash2Icon,
   UsersIcon,
   VoocMarkIcon,
-} from '@vooc/icons';
+} from '@phuongdpham/vooc-icons';
 import {
   Alert,
   Avatar,
@@ -50,7 +50,7 @@ import {
   useLocale,
   useToast,
   VStack,
-} from '@vooc/ui';
+} from '@phuongdpham/vooc-ui';
 import { useMemo, useState } from 'react';
 import nb3404 from '../../../../assets/illustrations/nb3-404.jpg';
 import nb3500 from '../../../../assets/illustrations/nb3-500.jpg';
@@ -788,14 +788,14 @@ export const Pattern5_AnalyticsDashboard: StoryObj = {
                     </HoverCard>
                   ),
                   title: isVi ? 'Cập nhật bảng màu Chân nâu' : 'Updated Chestnut Rust palette',
-                  subtitle: isVi ? '12 phút trước · @vooc/tokens' : '12 min ago · @vooc/tokens',
+                  subtitle: isVi ? '12 phút trước · @phuongdpham/vooc-tokens' : '12 min ago · @phuongdpham/vooc-tokens',
                   trailing: <Badge tone="success">AA/AAA</Badge>,
                 },
                 {
                   id: '2',
                   leading: <Avatar name="An Hân" size="sm" />,
                   title: isVi ? 'Xuất 74 biểu tượng SVG' : 'Published 74 SVG icons',
-                  subtitle: isVi ? '1 giờ trước · @vooc/icons' : '1 hour ago · @vooc/icons',
+                  subtitle: isVi ? '1 giờ trước · @phuongdpham/vooc-icons' : '1 hour ago · @phuongdpham/vooc-icons',
                   trailing: <Badge tone="info">v0.1</Badge>,
                 },
                 {

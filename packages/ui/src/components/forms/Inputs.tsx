@@ -5,7 +5,7 @@ import {
   type ReactNode,
   type TextareaHTMLAttributes,
 } from 'react';
-import { EyeIcon, EyeOffIcon, MinusIcon, PlusIcon } from '@vooc/icons';
+import { EyeIcon, EyeOffIcon, MinusIcon, PlusIcon } from '@phuongdpham/vooc-icons';
 import { cn } from '../../lib/cn.js';
 import { normalizeNFC } from '../../lib/i18n.js';
 import { useFieldContext } from './Field.js';

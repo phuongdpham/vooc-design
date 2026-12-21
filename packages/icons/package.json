@@ -1,7 +1,19 @@
 {
-  "name": "@vooc/icons",
+  "name": "@phuongdpham/vooc-icons",
   "version": "0.1.0",
+  "description": "SVGO-optimized 24x24 React icon components and SVG sprite for the Vooc Design System.",
+  "license": "MIT",
   "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phuongdpham/vooc-design.git",
+    "directory": "packages/icons"
+  },
+  "homepage": "https://github.com/phuongdpham/vooc-design#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [

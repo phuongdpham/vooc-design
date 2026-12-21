@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
-import { ChevronDownIcon, LoaderCircleIcon } from '@vooc/icons';
+import { ChevronDownIcon, LoaderCircleIcon } from '@phuongdpham/vooc-icons';
 import { cn } from '../../lib/cn.js';
 
 export type ButtonSize = 'sm' | 'md' | 'lg';

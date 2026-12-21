@@ -14,7 +14,7 @@ import {
   LoaderCircleIcon,
   TriangleAlertIcon,
   XIcon,
-} from '@vooc/icons';
+} from '@phuongdpham/vooc-icons';
 import { cn } from '../../lib/cn.js';
 import { useLocale } from '../../providers/LocaleProvider.js';
 

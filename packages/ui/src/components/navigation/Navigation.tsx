@@ -7,7 +7,7 @@ import {
   MoonIcon,
   SearchIcon,
   SunIcon,
-} from '@vooc/icons';
+} from '@phuongdpham/vooc-icons';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.js';
 import { foldVietnamese } from '../../lib/i18n.js';

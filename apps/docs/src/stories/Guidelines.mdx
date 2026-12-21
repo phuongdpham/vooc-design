@@ -38,7 +38,7 @@ Vooc is built for modern, calm, accessible interfaces in **English** and **Tiế
 Vooc compiles W3C Design Tokens (`v2025.10`) directly to a Figma Variables export:
 
 1. Source of truth: `packages/tokens/src/primitives/*.json` and `packages/tokens/src/semantic/theme.json`.
-2. Build outputs (`pnpm --filter @vooc/tokens build`):
+2. Build outputs (`pnpm --filter @phuongdpham/vooc-tokens build`):
    - `packages/tokens/dist/figma-tokens.json` — explicit `light` & `dark` modes with both OKLCH and sRGB hex values for Tokens Studio / Figma Variables import.
    - `packages/tokens/dist/tokens.css` — native CSS `light-dark()` custom properties.
    - `packages/tokens/dist/tailwind.css` — Tailwind CSS v4 `@theme` bridge.

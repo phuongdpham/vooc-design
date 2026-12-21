@@ -4,7 +4,7 @@ import { Menu as BaseMenu } from '@base-ui/react/menu';
 import { Popover as BasePopover } from '@base-ui/react/popover';
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card';
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import { XIcon } from '@vooc/icons';
+import { XIcon } from '@phuongdpham/vooc-icons';
 import type { ReactElement, ReactNode } from 'react';
 import { cn } from '../../lib/cn.js';
 import { useLocale } from '../../providers/LocaleProvider.js';

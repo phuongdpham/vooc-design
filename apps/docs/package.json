@@ -1,5 +1,5 @@
 {
-  "name": "@vooc/docs",
+  "name": "@phuongdpham/vooc-docs",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,9 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@vooc/icons": "workspace:*",
-    "@vooc/tokens": "workspace:*",
-    "@vooc/ui": "workspace:*",
+    "@phuongdpham/vooc-icons": "workspace:*",
+    "@phuongdpham/vooc-tokens": "workspace:*",
+    "@phuongdpham/vooc-ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

@@ -1,5 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { CheckIcon, ChevronsUpDownIcon } from '@vooc/icons';
+import { CheckIcon, ChevronsUpDownIcon } from '@phuongdpham/vooc-icons';
 import { cn } from '../../lib/cn.js';
 import { useLocale } from '../../providers/LocaleProvider.js';
 import { useFieldContext } from './Field.js';

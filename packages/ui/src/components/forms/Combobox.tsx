@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'react';
-import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from '@vooc/icons';
+import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from '@phuongdpham/vooc-icons';
 import { cn } from '../../lib/cn.js';
 import { foldVietnamese } from '../../lib/i18n.js';
 import { useLocale } from '../../providers/LocaleProvider.js';

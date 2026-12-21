@@ -3,7 +3,7 @@ import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
-import { CheckIcon, MinusIcon } from '@vooc/icons';
+import { CheckIcon, MinusIcon } from '@phuongdpham/vooc-icons';
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn.js';
 

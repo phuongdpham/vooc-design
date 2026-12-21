@@ -27,7 +27,7 @@ import {
   useToast,
 } from '../index.js';
 
-describe('@vooc/ui components', () => {
+describe('@phuongdpham/vooc-ui components', () => {
   it('syncs theme and locale attributes on <html> via switchers', async () => {
     const user = userEvent.setup();
     render(

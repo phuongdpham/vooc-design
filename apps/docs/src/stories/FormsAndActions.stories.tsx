@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { PlusIcon, SparklesIcon, Trash2Icon } from '@vooc/icons';
+import { PlusIcon, SparklesIcon, Trash2Icon } from '@phuongdpham/vooc-icons';
 import {
   Button,
   ButtonGroup,
@@ -22,7 +22,7 @@ import {
   ToggleButton,
   useLocale,
   VStack,
-} from '@vooc/ui';
+} from '@phuongdpham/vooc-ui';
 import { useState } from 'react';
 
 const meta: Meta = {

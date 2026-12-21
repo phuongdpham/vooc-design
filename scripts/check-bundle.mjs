@@ -30,17 +30,17 @@ function measureFiles(files) {
 
 const budgets = [
   {
-    name: '@vooc/tokens CSS',
+    name: '@phuongdpham/vooc-tokens CSS',
     files: [resolve(root, 'packages/tokens/dist/tokens.css')],
     maxGzKb: 4,
   },
   {
-    name: '@vooc/icons sprite.svg',
+    name: '@phuongdpham/vooc-icons sprite.svg',
     files: [resolve(root, 'packages/icons/dist/sprite.svg')],
     maxGzKb: 10,
   },
   {
-    name: '@vooc/ui compiled JS (all 50+ components)',
+    name: '@phuongdpham/vooc-ui compiled JS (all 50+ components)',
     files: walkFiles(resolve(root, 'packages/ui/dist'), ['.js']),
     maxGzKb: 35,
   },

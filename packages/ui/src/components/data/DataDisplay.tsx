@@ -1,5 +1,5 @@
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
-import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon } from '@vooc/icons';
+import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon } from '@phuongdpham/vooc-icons';
 import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.js';
 import { useLocale } from '../../providers/LocaleProvider.js';

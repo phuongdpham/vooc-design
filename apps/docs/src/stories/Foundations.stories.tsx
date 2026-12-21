@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { iconRegistry, type VoocIconName } from '@vooc/icons';
+import { iconRegistry, type VoocIconName } from '@phuongdpham/vooc-icons';
 import {
   Badge,
   Card,
@@ -16,7 +16,7 @@ import {
   useLocale,
   useTheme,
   VStack,
-} from '@vooc/ui';
+} from '@phuongdpham/vooc-ui';
 import { useState } from 'react';
 import voocHeroDark from '../../../../assets/brand/vooc-hero-dark.jpg';
 import voocHeroLight from '../../../../assets/brand/vooc-hero-light.jpg';

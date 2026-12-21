@@ -1,7 +1,21 @@
 {
-  "name": "@vooc/ui",
+  "name": "@phuongdpham/vooc-ui",
   "version": "0.1.0",
+  "description": "Accessible React 19 UI components built on Base UI & Tailwind CSS v4 with English & Vietnamese support.",
+  "license": "MIT",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phuongdpham/vooc-design.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://github.com/phuongdpham/vooc-design#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
@@ -26,8 +40,8 @@
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/be-vietnam-pro": "^5.3.1",
-    "@vooc/icons": "workspace:*",
-    "@vooc/tokens": "workspace:*",
+    "@phuongdpham/vooc-icons": "workspace:*",
+    "@phuongdpham/vooc-tokens": "workspace:*",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.7.3"
   },

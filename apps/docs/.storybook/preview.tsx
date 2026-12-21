@@ -1,8 +1,8 @@
-import '@vooc/ui/fonts.css';
+import '@phuongdpham/vooc-ui/fonts.css';
 import '../src/docs.css';
 
 import type { Preview } from '@storybook/react-vite';
-import { VoocProvider, type VoocLocale, type VoocThemeMode } from '@vooc/ui';
+import { VoocProvider, type VoocLocale, type VoocThemeMode } from '@phuongdpham/vooc-ui';
 import { useEffect } from 'react';
 
 const preview: Preview = {

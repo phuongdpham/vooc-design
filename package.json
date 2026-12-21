@@ -4,16 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter @vooc/tokens build && pnpm --filter @vooc/icons build && pnpm --filter @vooc/ui build",
-    "build:docs": "pnpm --filter @vooc/docs build",
-    "check:contrast": "pnpm --filter @vooc/tokens check:contrast",
-    "check:svg": "pnpm --filter @vooc/icons check:svg",
+    "build": "pnpm --filter @phuongdpham/vooc-tokens build && pnpm --filter @phuongdpham/vooc-icons build && pnpm --filter @phuongdpham/vooc-ui build",
+    "build:docs": "pnpm --filter @phuongdpham/vooc-docs build",
+    "check:contrast": "pnpm --filter @phuongdpham/vooc-tokens check:contrast",
+    "check:svg": "pnpm --filter @phuongdpham/vooc-icons check:svg",
     "check:bundle": "node scripts/check-bundle.mjs",
     "render:qa": "node scripts/render-svg-qa.mjs",
     "qa:browser": "node scripts/qa-browser-matrix.mjs",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm --filter @vooc/tokens test && pnpm --filter @vooc/icons test && pnpm --filter @vooc/ui test",
-    "storybook": "pnpm --filter @vooc/docs dev"
+    "test": "pnpm --filter @phuongdpham/vooc-tokens test && pnpm --filter @phuongdpham/vooc-icons test && pnpm --filter @phuongdpham/vooc-ui test",
+    "storybook": "pnpm --filter @phuongdpham/vooc-docs dev",
+    "publish:packages": "pnpm --filter ./packages/* publish --no-git-checks"
   },
   "devDependencies": {
     "@types/node": "^26.6.0",
@@ -23,7 +24,9 @@
     "vitest": "^5.1.2"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   },
   "packageManager": "pnpm@10.33.2"
 }

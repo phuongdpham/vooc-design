@@ -4,37 +4,42 @@ Modern, concise, accessible UI/UX design system inspired by Vietnam's **Voọc c
 
 ---
 
-## Packages
+## Packages (GitHub Packages)
 
 | Package | Purpose |
 |---|---|
-| `@vooc/tokens` | 166 W3C DTCG OKLCH tokens (`tokens.css`, Tailwind v4 `@theme`, typed TS, Figma Variables JSON, `son-tra.css` preset) + WCAG 2.2 AA contrast audit (56/56 pairs) |
-| `@vooc/icons` | 74 SVGO-optimized 24×24 stroke icons + custom `vooc-mark`, React TSX components, raw SVGs, and `<symbol>` sprite |
-| `@vooc/ui` | 50+ accessible React 19 components built on Base UI with `ThemeProvider`, `LocaleProvider` (`en` / `vi`), Vietnamese NFC normalization, accent-insensitive search, and `vi-VN` collation |
+| `@phuongdpham/vooc-tokens` | 166 W3C DTCG OKLCH tokens (`tokens.css`, Tailwind v4 `@theme`, typed TS, Figma Variables JSON, `son-tra.css` preset) + WCAG 2.2 AA contrast audit (56/56 pairs) |
+| `@phuongdpham/vooc-icons` | 74 SVGO-optimized 24×24 stroke icons + custom `vooc-mark`, React TSX components, raw SVGs, and `<symbol>` sprite |
+| `@phuongdpham/vooc-ui` | 55+ accessible React 19 components built on Base UI with `ThemeProvider`, `LocaleProvider` (`en` / `vi`), Vietnamese NFC normalization, accent-insensitive search, and `vi-VN` collation |
 | `apps/docs` | Storybook 11 workbench with live Light/Dark, Chân nâu/Sơn Trà preset, and EN/VI toolbar switchers |
-| `examples/vanilla-html` | Zero-framework HTML/CSS consumer using `@vooc/tokens/css` directly |
+| `examples/vanilla-html` | Zero-framework HTML/CSS consumer using `@phuongdpham/vooc-tokens/css` directly |
 
 ---
 
-## Quickstart (EN / VI)
+## Install in an External Repo (GitHub Packages)
 
-```bash
-pnpm install
-pnpm build
-pnpm test            # WCAG contrast + SVG hygiene + Vitest & axe-core
-pnpm check:bundle    # Verify gzip bundle size budgets
-pnpm storybook       # Interactive docs at http://localhost:6006
+1. Add a `.npmrc` to your consumer repo:
+
+```ini
+@phuongdpham:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-### Usage in a React App
+2. Export a GitHub Personal Access Token with `read:packages` (`export NODE_AUTH_TOKEN=ghp_...`) and install:
+
+```bash
+pnpm add @phuongdpham/vooc-ui @phuongdpham/vooc-icons
+```
+
+3. Import styles and wrap your app in `<VoocProvider>`:
 
 ```tsx
-import '@vooc/ui/fonts.css';
-import '@vooc/ui/styles.css';
+import '@phuongdpham/vooc-ui/fonts.css';
+import '@phuongdpham/vooc-ui/styles.css';
 // Optional green preset:
-// import '@vooc/tokens/presets/son-tra.css';
+// import '@phuongdpham/vooc-tokens/presets/son-tra.css';
 
-import { Button, VoocProvider, ThemeSwitcher, LanguageSwitcher } from '@vooc/ui';
+import { Button, VoocProvider, ThemeSwitcher, LanguageSwitcher } from '@phuongdpham/vooc-ui';
 
 export function App() {
   return (
@@ -47,17 +52,32 @@ export function App() {
 }
 ```
 
-### Switching Theme & Preset (CSS-First)
+---
+
+## Switching Theme & Preset (CSS-First)
 
 - Light / Dark: set `data-theme="light"` or `data-theme="dark"` on `<html>` (defaults to OS `prefers-color-scheme`).
 - Preset: default is **Chân nâu** (chestnut rust `#A12F10`). Set `data-preset="son-tra"` on `<html>` to switch primary accents to **Sơn Trà Canopy Green**.
 
-### Quality & Visual QA Scripts
+---
+
+## Local Development & Releasing
 
 ```bash
-pnpm check:contrast  # 56/56 WCAG 2.2 AA semantic pairs (light & dark)
-pnpm check:svg       # 74/74 SVG 24x24 currentColor hygiene
-pnpm check:bundle    # Gzip size budgets
-pnpm render:qa       # Render SVG banners & icon contact sheets via rsvg-convert & resvg
+pnpm install
+pnpm build
+pnpm test            # WCAG contrast + SVG hygiene + Vitest & axe-core
+pnpm check:bundle    # Verify gzip bundle size budgets
+pnpm storybook       # Interactive docs at http://localhost:6006
 pnpm build:docs && pnpm qa:browser  # Real Chromium 4-matrix (EN/VI x Light/Dark) + axe-core QA
+```
+
+### Publish a New Version
+
+1. Bump `"version"` across `packages/{tokens,icons,ui}/package.json` and commit to `main`.
+2. Tag and push — GitHub Actions (`.github/workflows/release.yml`) automatically verifies and publishes all 3 packages to GitHub Packages:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
 ```

@@ -1,4 +1,4 @@
-@import "@vooc/ui/styles.css";
-@import "@vooc/tokens/presets/son-tra.css";
+@import "@phuongdpham/vooc-ui/styles.css";
+@import "@phuongdpham/vooc-tokens/presets/son-tra.css";
 @source "../../../packages/ui/src";
 @source "./stories";

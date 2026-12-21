@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { BellIcon, CommandIcon, InboxIcon, SettingsIcon } from '@vooc/icons';
+import { BellIcon, CommandIcon, InboxIcon, SettingsIcon } from '@phuongdpham/vooc-icons';
 import {
   Accordion,
   Alert,
@@ -31,7 +31,7 @@ import {
   useLocale,
   useToast,
   VStack,
-} from '@vooc/ui';
+} from '@phuongdpham/vooc-ui';
 import { useState } from 'react';
 
 const meta: Meta = {

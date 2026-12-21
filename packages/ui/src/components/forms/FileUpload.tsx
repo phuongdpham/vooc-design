@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { FileTextIcon, UploadIcon, XIcon } from '@vooc/icons';
+import { FileTextIcon, UploadIcon, XIcon } from '@phuongdpham/vooc-icons';
 import { cn } from '../../lib/cn.js';
 import { useLocale } from '../../providers/LocaleProvider.js';
 

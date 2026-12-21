@@ -1,7 +1,21 @@
 {
-  "name": "@vooc/tokens",
+  "name": "@phuongdpham/vooc-tokens",
   "version": "0.1.0",
+  "description": "W3C DTCG v2025.10 OKLCH design tokens for Vooc (Light/Dark, Chân nâu & Sơn Trà presets).",
+  "license": "MIT",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phuongdpham/vooc-design.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/phuongdpham/vooc-design#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "main": "./dist/tokens.js",
   "types": "./dist/tokens.d.ts",
   "files": [

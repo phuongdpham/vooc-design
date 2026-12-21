@@ -26,13 +26,13 @@ importers:
 
   apps/docs:
     dependencies:
-      '@vooc/icons':
+      '@phuongdpham/vooc-icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@vooc/tokens':
+      '@phuongdpham/vooc-tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
-      '@vooc/ui':
+      '@phuongdpham/vooc-ui':
         specifier: workspace:*
         version: link:../../packages/ui
       react:
@@ -121,10 +121,10 @@ importers:
       '@fontsource/be-vietnam-pro':
         specifier: ^5.3.1
         version: 5.3.1
-      '@vooc/icons':
+      '@phuongdpham/vooc-icons':
         specifier: workspace:*
         version: link:../icons
-      '@vooc/tokens':
+      '@phuongdpham/vooc-tokens':
         specifier: workspace:*
         version: link:../tokens
       clsx:
