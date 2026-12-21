@@ -1,6 +1,6 @@
 {
   "name": "@phuongdpham/vooc-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible React 19 UI components built on Base UI & Tailwind CSS v4 with English & Vietnamese support.",
   "license": "MIT",
   "type": "module",

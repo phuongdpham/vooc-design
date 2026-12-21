@@ -1,6 +1,6 @@
 {
   "name": "@phuongdpham/vooc-icons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SVGO-optimized 24x24 React icon components and SVG sprite for the Vooc Design System.",
   "license": "MIT",
   "type": "module",
