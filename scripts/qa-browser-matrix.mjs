@@ -69,6 +69,7 @@ const scenarios = [
   { id: 'patterns-all-6-ux-templates--pattern-2-auth-flow', theme: 'dark', locale: 'vi', viewport: { width: 390, height: 844 }, tag: 'pattern-auth-vi-dark-mobile' },
   { id: 'patterns-all-6-ux-templates--pattern-5-analytics-dashboard', theme: 'light', locale: 'vi', preset: 'son-tra', viewport: { width: 1280, height: 820 }, tag: 'pattern-dashboard-vi-light-sontra' },
   { id: 'patterns-all-6-ux-templates--pattern-6-system-states', theme: 'dark', locale: 'vi', viewport: { width: 1280, height: 860 }, tag: 'pattern-states-vi-dark' },
+  { id: 'foundations-guidelines-en-vi--docs', theme: 'light', locale: 'en', viewMode: 'docs', expectTables: 2, viewport: { width: 1280, height: 960 }, tag: 'guidelines-mdx-light' },
 ];
 
 const { server, url } = await startStaticServer(staticDir);
@@ -90,9 +91,11 @@ try {
     });
 
     const presetPart = s.preset ? `;preset:${s.preset}` : '';
-    const storyUrl = `${url}/iframe.html?id=${s.id}&globals=theme:${s.theme};locale:${s.locale}${presetPart}&viewMode=story`;
+    const viewMode = s.viewMode ?? 'story';
+    const storyUrl = `${url}/iframe.html?id=${s.id}&globals=theme:${s.theme};locale:${s.locale}${presetPart}&viewMode=${viewMode}`;
     await page.goto(storyUrl, { waitUntil: 'networkidle' });
-    await page.waitForSelector('#storybook-root > *', { timeout: 10000 });
+    const rootSel = viewMode === 'docs' ? '#storybook-docs > *' : '#storybook-root > *';
+    await page.waitForSelector(rootSel, { timeout: 10000 });
     await page.evaluate(() => document.fonts.ready);
 
     // Check horizontal overflow
@@ -100,14 +103,21 @@ try {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
 
+    if (s.expectTables) {
+      const tableCount = await page.locator('table').count();
+      if (tableCount < s.expectTables) {
+        consoleErrors.push(`Expected >= ${s.expectTables} rendered GFM tables, found ${tableCount}`);
+      }
+    }
+
     // Inject & run real browser axe-core WCAG 2.2 AA check
     await page.addScriptTag({ content: axeSource });
-    const axeResults = await page.evaluate(async () => {
-      const rootEl = document.getElementById('storybook-root');
+    const axeResults = await page.evaluate(async (vm) => {
+      const rootEl = document.getElementById(vm === 'docs' ? 'storybook-docs' : 'storybook-root');
       return await window.axe.run(rootEl, {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] },
       });
-    });
+    }, viewMode);
 
     await page.screenshot({ path: resolve(outDir, `${s.tag}.png`), fullPage: false });
 
