@@ -275,7 +275,7 @@ export function Slider({
       className={cn('relative flex w-full touch-none items-center py-2 select-none', disabled && 'opacity-50', className)}
     >
       <BaseSlider.Control className="flex w-full items-center">
-        <BaseSlider.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-surface-sunken">
+        <BaseSlider.Track className="relative h-1.5 w-full grow rounded-full bg-surface-sunken">
           <BaseSlider.Indicator className="h-full rounded-full bg-action-primary-bg" />
           <BaseSlider.Thumb
             aria-label={ariaLabel}
