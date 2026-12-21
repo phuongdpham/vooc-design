@@ -74,10 +74,6 @@ pnpm build:docs && pnpm qa:browser  # Real Chromium 4-matrix (EN/VI x Light/Dark
 
 ### Publish a New Version
 
-1. Bump `"version"` across `packages/{tokens,icons,ui}/package.json` and commit to `main`.
-2. Tag and push — GitHub Actions (`.github/workflows/release.yml`) automatically verifies and publishes all 3 packages to GitHub Packages:
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
+1. Bump `"version"` across `packages/{tokens,icons,ui}/package.json` and push to `main`.
+2. Open the GitHub **Releases** page → **Draft a new release**, pick a matching tag (e.g. `v0.2.0`), and click **Publish release**.
+3. GitHub Actions (`.github/workflows/release.yml`) automatically verifies the tag matches all 3 `package.json` versions, runs tests and bundle checks, and publishes to GitHub Packages.
