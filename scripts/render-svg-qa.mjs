@@ -43,11 +43,11 @@ const iconFiles = readdirSync(iconSvgDir).filter((f) => f.endsWith('.svg')).sort
 
 function buildIconSheet(mode) {
   const isDark = mode === 'dark';
-  const bg = isDark ? '#111318' : '#FAFAFC';
-  const cardBg = isDark ? '#191D26' : '#FFFFFF';
-  const stroke = isDark ? '#2B3242' : '#E2E6F0';
-  const fg = isDark ? '#F1F5F9' : '#0F172A';
-  const muted = isDark ? '#94A3B8' : '#64748B';
+  const bg = isDark ? '#12100E' : '#FBFAF7';
+  const cardBg = isDark ? '#1B1815' : '#FFFFFF';
+  const stroke = isDark ? '#2D2824' : '#E3DFDA';
+  const fg = isDark ? '#FBFAF7' : '#181513';
+  const muted = isDark ? '#9C9792' : '#55504B';
 
   const cols = 10;
   const cellW = 112;

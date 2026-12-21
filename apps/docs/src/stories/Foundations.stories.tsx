@@ -59,11 +59,11 @@ export const ColorsAndTypography: StoryObj = {
         </HStack>
 
         <Card
-          title={isVi ? 'Bảng màu ngữ nghĩa OKLCH' : 'Semantic OKLCH Tokens'}
+          title={isVi ? 'Bảng màu Voọc Chà Vá Chân Nâu (OKLCH)' : 'Voọc Chà Vá Chân Nâu OKLCH Tokens'}
           description={
             isVi
-              ? 'Tự động thích ứng Sáng/Tối qua CSS light-dark().'
-              : 'Adapts automatically to Light/Dark via native CSS light-dark().'
+              ? 'Xám bạc · Obsidian · Chân nâu (#A12F10) · Rừng xanh Sơn Trà · Vàng má — tự động Sáng/Tối qua CSS light-dark().'
+              : 'Silver-ash · Obsidian · Chestnut rust (#A12F10) · Sơn Trà canopy green · Saffron — adapts via CSS light-dark().'
           }
         >
           <Grid cols={4} gap="3">
