@@ -3,6 +3,7 @@ import '../src/docs.css';
 
 import type { Preview } from '@storybook/react-vite';
 import { VoocProvider, type VoocLocale, type VoocThemeMode } from '@vooc/ui';
+import { useEffect } from 'react';
 
 const preview: Preview = {
   globalTypes: {
@@ -14,6 +15,18 @@ const preview: Preview = {
         items: [
           { value: 'light', title: 'Light' },
           { value: 'dark', title: 'Dark' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    preset: {
+      description: 'Vooc Accent Preset',
+      toolbar: {
+        title: 'Preset',
+        icon: 'paintbrush',
+        items: [
+          { value: 'chan-nau', title: 'Chân nâu (Default)' },
+          { value: 'son-tra', title: 'Sơn Trà (Green)' },
         ],
         dynamicTitle: true,
       },
@@ -33,12 +46,23 @@ const preview: Preview = {
   },
   initialGlobals: {
     theme: 'light',
+    preset: 'chan-nau',
     locale: 'en',
   },
   decorators: [
     (Story, context) => {
       const theme = (context.globals.theme ?? 'light') as VoocThemeMode;
+      const preset = (context.globals.preset ?? 'chan-nau') as string;
       const locale = (context.globals.locale ?? 'en') as VoocLocale;
+
+      useEffect(() => {
+        if (preset === 'son-tra') {
+          document.documentElement.dataset.preset = 'son-tra';
+        } else {
+          delete document.documentElement.dataset.preset;
+        }
+      }, [preset]);
+
       return (
         <VoocProvider theme={theme} locale={locale}>
           <div className="min-h-screen bg-surface-canvas p-6 text-text-primary transition-colors">

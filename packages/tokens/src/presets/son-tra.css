@@ -1,0 +1,12 @@
+/* Vooc Theme Preset: Sơn Trà Canopy (Forest Green primary accent, WCAG 2.2 AA verified) */
+:root[data-preset="son-tra"],
+[data-preset="son-tra"] {
+  --vooc-text-accent: light-dark(var(--vooc-color-success-700), var(--vooc-color-success-300));
+  --vooc-border-accent: light-dark(var(--vooc-color-success-600), var(--vooc-color-success-400));
+  --vooc-focus-ring: light-dark(var(--vooc-color-success-700), var(--vooc-color-success-400));
+  --vooc-action-primary-bg: light-dark(var(--vooc-color-success-700), var(--vooc-color-success-600));
+  --vooc-action-primary-bg-hover: light-dark(var(--vooc-color-success-800), var(--vooc-color-success-700));
+  --vooc-action-primary-fg: var(--vooc-color-white);
+  --vooc-action-primary-soft-bg: light-dark(var(--vooc-color-success-100), var(--vooc-color-success-950));
+  --vooc-action-primary-soft-fg: light-dark(var(--vooc-color-success-700), var(--vooc-color-success-200));
+}

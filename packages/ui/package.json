@@ -4,6 +4,10 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src/styles"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

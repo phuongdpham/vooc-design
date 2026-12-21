@@ -3,6 +3,7 @@ import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from '@vooc/icons';
 import { cn } from '../../lib/cn.js';
 import { foldVietnamese } from '../../lib/i18n.js';
 import { useLocale } from '../../providers/LocaleProvider.js';
+import { useFieldContext } from './Field.js';
 
 export interface ComboboxOption {
   value: string;
@@ -35,6 +36,8 @@ export function Combobox({
   className,
 }: ComboboxProps) {
   const { t } = useLocale();
+  const field = useFieldContext();
+  const resolvedId = id ?? field?.id;
   const listId = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -62,9 +65,10 @@ export function Combobox({
   return (
     <div className={cn('relative w-full', className)}>
       <button
-        id={id}
+        id={resolvedId}
         type="button"
         role="combobox"
+        aria-label={!resolvedId ? (placeholder ?? t('selectPlaceholder')) : undefined}
         aria-expanded={open}
         aria-controls={listId}
         aria-haspopup="listbox"

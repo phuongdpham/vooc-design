@@ -2,6 +2,7 @@ import { Select as BaseSelect } from '@base-ui/react/select';
 import { CheckIcon, ChevronsUpDownIcon } from '@vooc/icons';
 import { cn } from '../../lib/cn.js';
 import { useLocale } from '../../providers/LocaleProvider.js';
+import { useFieldContext } from './Field.js';
 
 export interface SelectOption {
   value: string;
@@ -35,6 +36,8 @@ export function Select({
   'aria-label': ariaLabel,
 }: SelectProps) {
   const { t } = useLocale();
+  const field = useFieldContext();
+  const resolvedId = id ?? field?.id;
   const labelMap = new Map(options.map((o) => [o.value, o.label]));
 
   return (
@@ -47,8 +50,8 @@ export function Select({
       disabled={disabled}
     >
       <BaseSelect.Trigger
-        id={id}
-        aria-label={ariaLabel}
+        id={resolvedId}
+        aria-label={ariaLabel ?? (!resolvedId ? (placeholder ?? t('selectPlaceholder')) : undefined)}
         aria-invalid={invalid || undefined}
         className={cn(
           'vooc-control-focus flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-md border bg-surface-raised px-3 py-2 text-left text-sm leading-[1.4] text-text-primary shadow-sm',

@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Guidelines (EN & VI)" />
+
+# Vooc Design Guidelines · Hướng dẫn sử dụng
+
+Vooc is built for modern, calm, accessible interfaces in **English** and **Tiếng Việt**, inspired by Vietnam's **Voọc chà vá chân nâu** (Red-shanked douc langur).
+
+---
+
+## 1. Do / Don't — Nguyên tắc thiết kế
+
+| Area | Do (Nên) | Don't (Tránh) |
+|---|---|---|
+| **Color tokens** | Use semantic tokens (`bg-surface-raised`, `text-text-primary`, `bg-action-primary-bg`). | Hardcode hex values or duplicate `dark:` utility overrides. |
+| **Theme presets** | Switch primary accent via `data-preset="son-tra"` on `<html>`. | Override individual button colors per page. |
+| **Vietnamese text** | Keep body `line-height: 1.6`, headings `1.3`, and `min-h-[40px]` controls. | Set fixed `px` container heights that clip stacked diacritics (`Ấ, Ế, Ố, Ữ, Ậ`). |
+| **Search & sort** | Use `foldVietnamese()` for search and `useLocale().collator` for sorting. | Compare raw strings with `.localeCompare()` without `vi-VN` or NFC normalization. |
+| **Destructive actions** | Use `tone="danger"` (cool crimson) + a confirmation `Dialog`. | Mix chestnut-rust primary buttons with delete actions. |
+
+---
+
+## 2. Keyboard Accessibility Matrix (WAI-ARIA APG)
+
+| Component | Keys | Behavior |
+|---|---|---|
+| `Dialog` / `Drawer` | `Esc`, `Tab`, `Shift+Tab` | Closes overlay on Escape; traps focus and restores trigger focus. |
+| `Tabs` | `ArrowLeft`, `ArrowRight`, `Home`, `End` | Moves across tabs with roving `tabindex`. |
+| `Select` / `Combobox` | `ArrowDown`, `ArrowUp`, `Enter`, `Esc` | Navigates options; `Combobox` filters Vietnamese accents automatically. |
+| `DropdownMenu` / `ContextMenu` | `ArrowDown`, `ArrowUp`, `Enter`, `Esc` | Navigates menu items and triggers actions. |
+| `CommandPalette` | `Cmd+K` / `Ctrl+K`, `Esc` | Opens global search palette from anywhere in the app. |
+| `Checkbox` / `Switch` / `RadioGroup` | `Space`, `ArrowUp`, `ArrowDown` | Toggles state or moves selection cleanly with 2px visible focus ring. |
+
+---
+
+## 3. Figma & W3C DTCG Token Sync
+
+Vooc compiles W3C Design Tokens (`v2025.10`) directly to a Figma Variables export:
+
+1. Source of truth: `packages/tokens/src/primitives/*.json` and `packages/tokens/src/semantic/theme.json`.
+2. Build outputs (`pnpm --filter @vooc/tokens build`):
+   - `packages/tokens/dist/figma-tokens.json` — explicit `light` & `dark` modes with both OKLCH and sRGB hex values for Tokens Studio / Figma Variables import.
+   - `packages/tokens/dist/tokens.css` — native CSS `light-dark()` custom properties.
+   - `packages/tokens/dist/tailwind.css` — Tailwind CSS v4 `@theme` bridge.
+3. Verify contrast after every edit: `pnpm check:contrast` (all 56 semantic pairs must pass WCAG 2.2 AA).

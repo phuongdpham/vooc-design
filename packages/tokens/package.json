@@ -4,6 +4,11 @@
   "type": "module",
   "main": "./dist/tokens.js",
   "types": "./dist/tokens.d.ts",
+  "files": [
+    "dist",
+    "src/index.json",
+    "src/presets"
+  ],
   "exports": {
     ".": {
       "types": "./dist/tokens.d.ts",
@@ -11,6 +16,7 @@
     },
     "./css": "./dist/tokens.css",
     "./tailwind": "./dist/tailwind.css",
+    "./presets/son-tra.css": "./src/presets/son-tra.css",
     "./figma": "./dist/figma-tokens.json",
     "./dtcg": "./src/index.json"
   },

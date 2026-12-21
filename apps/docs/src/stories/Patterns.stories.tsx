@@ -52,6 +52,10 @@ import {
   VStack,
 } from '@vooc/ui';
 import { useMemo, useState } from 'react';
+import nb3404 from '../../../../assets/illustrations/nb3-404.jpg';
+import nb3500 from '../../../../assets/illustrations/nb3-500.jpg';
+import nb3Empty from '../../../../assets/illustrations/nb3-empty.jpg';
+import nb3Offline from '../../../../assets/illustrations/nb3-offline.jpg';
 
 const meta: Meta = {
   title: 'Patterns/All 6 UX Templates',
@@ -816,10 +820,12 @@ export const Pattern6_SystemStates: StoryObj = {
   render: () => {
     const { locale } = useLocale();
     const isVi = locale === 'vi';
+    const [artStyle, setArtStyle] = useState<'svg' | 'nb3'>('nb3');
     const states = [
       {
         key: '404',
         illustration: 'error-404' as const,
+        nb3: nb3404,
         title: isVi ? 'Không tìm thấy trang (404)' : 'Page not found (404)',
         desc: isVi
           ? 'Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển.'
@@ -829,6 +835,7 @@ export const Pattern6_SystemStates: StoryObj = {
       {
         key: '500',
         illustration: 'error-500' as const,
+        nb3: nb3500,
         title: isVi ? 'Hệ thống gặp sự cố tạm thời' : 'Temporary server error (500)',
         desc: isVi
           ? 'Đội ngũ kỹ thuật đã nhận được cảnh báo. Vui lòng thử lại sau ít phút.'
@@ -838,6 +845,7 @@ export const Pattern6_SystemStates: StoryObj = {
       {
         key: 'offline',
         illustration: 'offline' as const,
+        nb3: nb3Offline,
         title: isVi ? 'Mất kết nối mạng' : 'You are offline',
         desc: isVi
           ? 'Kiểm tra kết nối Internet để tiếp tục đồng bộ thay đổi.'
@@ -847,6 +855,7 @@ export const Pattern6_SystemStates: StoryObj = {
       {
         key: 'empty',
         illustration: 'empty-data' as const,
+        nb3: nb3Empty,
         title: isVi ? 'Chưa có dự án nào' : 'No projects yet',
         desc: isVi
           ? 'Bắt đầu bằng cách tạo không gian thiết kế đầu tiên của bạn.'
@@ -856,23 +865,55 @@ export const Pattern6_SystemStates: StoryObj = {
     ];
 
     return (
-      <Grid cols={2} gap="5" className="mx-auto max-w-5xl">
-        {states.map((s) => (
-          <Card key={s.key}>
-            <VStack gap="3" align="center" className="py-6 text-center">
-              <Illustration name={s.illustration} />
-              <Heading level={3}>{s.title}</Heading>
-              <Text size="sm" tone="secondary" className="max-w-xs">
-                {s.desc}
-              </Text>
-              <Divider className="my-1 max-w-[160px]" />
-              <Button size="sm" variant="outline" tone="neutral" leftIcon={<RefreshCwIcon size={14} />}>
-                {s.cta}
-              </Button>
-            </VStack>
-          </Card>
-        ))}
-      </Grid>
+      <VStack gap="4" className="mx-auto max-w-5xl">
+        <HStack justify="between" wrap>
+          <Heading level={2}>{isVi ? 'Trạng thái hệ thống' : 'System States'}</Heading>
+          <HStack gap="2">
+            <Button
+              size="sm"
+              variant={artStyle === 'nb3' ? 'soft' : 'outline'}
+              tone={artStyle === 'nb3' ? 'accent' : 'neutral'}
+              onClick={() => setArtStyle('nb3')}
+            >
+              Nano Banana 3
+            </Button>
+            <Button
+              size="sm"
+              variant={artStyle === 'svg' ? 'soft' : 'outline'}
+              tone={artStyle === 'svg' ? 'accent' : 'neutral'}
+              onClick={() => setArtStyle('svg')}
+            >
+              Vector SVG
+            </Button>
+          </HStack>
+        </HStack>
+
+        <Grid cols={2} gap="5">
+          {states.map((s) => (
+            <Card key={s.key}>
+              <VStack gap="3" align="center" className="py-5 text-center">
+                {artStyle === 'nb3' ? (
+                  <img
+                    src={s.nb3}
+                    alt={s.title}
+                    className="h-36 w-48 rounded-lg border border-border-subtle object-cover"
+                  />
+                ) : (
+                  <Illustration name={s.illustration} />
+                )}
+                <Heading level={3}>{s.title}</Heading>
+                <Text size="sm" tone="secondary" className="max-w-xs">
+                  {s.desc}
+                </Text>
+                <Divider className="my-1 max-w-[160px]" />
+                <Button size="sm" variant="outline" tone="neutral" leftIcon={<RefreshCwIcon size={14} />}>
+                  {s.cta}
+                </Button>
+              </VStack>
+            </Card>
+          ))}
+        </Grid>
+      </VStack>
     );
   },
 };

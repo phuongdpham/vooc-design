@@ -8,13 +8,17 @@
     "build:docs": "pnpm --filter @vooc/docs build",
     "check:contrast": "pnpm --filter @vooc/tokens check:contrast",
     "check:svg": "pnpm --filter @vooc/icons check:svg",
+    "check:bundle": "node scripts/check-bundle.mjs",
     "render:qa": "node scripts/render-svg-qa.mjs",
+    "qa:browser": "node scripts/qa-browser-matrix.mjs",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @vooc/tokens test && pnpm --filter @vooc/icons test && pnpm --filter @vooc/ui test",
     "storybook": "pnpm --filter @vooc/docs dev"
   },
   "devDependencies": {
     "@types/node": "^26.6.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.9.0",
     "vitest": "^5.1.2"
   },

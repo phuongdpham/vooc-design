@@ -3,6 +3,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '@vooc/icons';
 import { cn } from '../../lib/cn.js';
 import { localeToBcp47 } from '../../lib/i18n.js';
 import { useLocale } from '../../providers/LocaleProvider.js';
+import { useFieldContext } from './Field.js';
 
 export interface DatePickerProps {
   id?: string;
@@ -22,6 +23,8 @@ export function DatePicker({
   className,
 }: DatePickerProps) {
   const { locale, t, formatDate } = useLocale();
+  const field = useFieldContext();
+  const resolvedId = id ?? field?.id;
   const bcp47 = localeToBcp47(locale);
   const [open, setOpen] = useState(false);
   const [viewDate, setViewDate] = useState<Date>(() => value ?? new Date());
@@ -62,7 +65,7 @@ export function DatePicker({
   return (
     <div className={cn('relative inline-block w-full', className)}>
       <button
-        id={id}
+        id={resolvedId}
         type="button"
         disabled={disabled}
         aria-expanded={open}

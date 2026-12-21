@@ -8,6 +8,7 @@ import {
 import { EyeIcon, EyeOffIcon, MinusIcon, PlusIcon } from '@vooc/icons';
 import { cn } from '../../lib/cn.js';
 import { normalizeNFC } from '../../lib/i18n.js';
+import { useFieldContext } from './Field.js';
 
 export type ControlSize = 'sm' | 'md' | 'lg';
 
@@ -39,6 +40,10 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
   },
   ref
 ) {
+  const field = useFieldContext();
+  const resolvedId = props.id ?? field?.id;
+  const resolvedInvalid = invalid || (field?.invalid ?? false);
+  const resolvedDescribedBy = props['aria-describedby'] ?? field?.describedBy;
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === 'password';
   const resolvedType = isPassword && showPassword ? 'text' : type;
@@ -47,7 +52,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
     <div
       className={cn(
         'vooc-control-focus flex w-full items-center gap-2 rounded-md border bg-surface-raised text-text-primary shadow-sm',
-        invalid
+        resolvedInvalid
           ? 'border-border-danger focus-within:ring-2 focus-within:ring-border-danger/30'
           : 'border-border-default hover:border-border-strong focus-within:border-border-accent focus-within:ring-2 focus-within:ring-focus-ring/25',
         props.disabled && 'pointer-events-none opacity-55',
@@ -59,7 +64,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
       <input
         ref={ref}
         type={resolvedType}
-        aria-invalid={invalid || undefined}
+        aria-invalid={resolvedInvalid || undefined}
         onChange={(e) => {
           if (normalizeUnicode && typeof e.target.value === 'string') {
             const normalized = normalizeNFC(e.target.value);
@@ -69,6 +74,8 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
         }}
         className="w-full min-w-0 bg-transparent py-1.5 leading-[1.45] text-text-primary placeholder:text-text-muted focus:outline-none"
         {...props}
+        id={resolvedId}
+        aria-describedby={resolvedDescribedBy}
       />
       {isPassword ? (
         <button
@@ -95,11 +102,16 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   { invalid = false, normalizeUnicode = true, rows = 3, onChange, className, ...props },
   ref
 ) {
+  const field = useFieldContext();
+  const resolvedId = props.id ?? field?.id;
+  const resolvedInvalid = invalid || (field?.invalid ?? false);
+  const resolvedDescribedBy = props['aria-describedby'] ?? field?.describedBy;
+
   return (
     <textarea
       ref={ref}
       rows={rows}
-      aria-invalid={invalid || undefined}
+      aria-invalid={resolvedInvalid || undefined}
       onChange={(e) => {
         if (normalizeUnicode) {
           const normalized = normalizeNFC(e.target.value);
@@ -109,13 +121,15 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       }}
       className={cn(
         'vooc-control-focus w-full rounded-md border bg-surface-raised px-3 py-2 text-sm leading-[1.6] text-text-primary shadow-sm placeholder:text-text-muted focus:outline-none',
-        invalid
+        resolvedInvalid
           ? 'border-border-danger focus:ring-2 focus:ring-border-danger/30'
           : 'border-border-default hover:border-border-strong focus:border-border-accent focus:ring-2 focus:ring-focus-ring/25',
         'disabled:pointer-events-none disabled:opacity-55',
         className
       )}
       {...props}
+      id={resolvedId}
+      aria-describedby={resolvedDescribedBy}
     />
   );
 });
@@ -147,6 +161,8 @@ export function NumberInput({
   'aria-label': ariaLabel,
   className,
 }: NumberInputProps) {
+  const field = useFieldContext();
+  const resolvedId = id ?? field?.id;
   const clamp = (n: number) => Math.min(max, Math.max(min, n));
 
   return (
@@ -171,7 +187,7 @@ export function NumberInput({
         <MinusIcon size={15} />
       </button>
       <input
-        id={id}
+        id={resolvedId}
         type="number"
         value={value}
         min={Number.isFinite(min) ? min : undefined}
