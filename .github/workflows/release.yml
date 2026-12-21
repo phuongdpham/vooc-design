@@ -6,31 +6,60 @@ on:
       - "v*"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  packages: write
+permissions: {}
+
+concurrency:
+  group: release-packages
+  cancel-in-progress: false
 
 jobs:
   publish:
-    name: Build, Verify & Publish to GitHub Packages
+    name: Verify & Publish to GitHub Packages
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
           registry-url: https://npm.pkg.github.com
           scope: "@phuongdpham"
 
+      - name: Verify tag matches package versions
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const expected = process.env.TAG_NAME.replace(/^v/, "");
+            for (const pkg of ["packages/tokens", "packages/icons", "packages/ui"]) {
+              const v = JSON.parse(fs.readFileSync(pkg + "/package.json", "utf8")).version;
+              if (v !== expected) {
+                console.error(`Version mismatch in ${pkg}: package.json=${v}, tag=${process.env.TAG_NAME}`);
+                process.exit(1);
+              }
+            }
+            console.log(`All packages match tag ${process.env.TAG_NAME}`);
+          '
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Security audit (moderate+)
+        run: pnpm audit --audit-level=moderate
 
       - name: Build, typecheck, test & bundle check
         run: pnpm build && pnpm typecheck && pnpm test && pnpm check:bundle
